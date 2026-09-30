@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "vessel-efficiency-ml: predicting ships' CO2 efficiency grades from EU MRV data"
+authors:
+  - family-names: "Cunha"
+    given-names: "Darliane Ribeiro"
+    orcid: "https://orcid.org/0000-0003-2548-1237"
+    affiliation: "Federal University of Maranhão (UFMA)"
+version: "1.0.0"
+date-released: "2026-06-16"
+doi: "10.5281/zenodo.20724337"
+repository-code: "https://github.com/darlianecunha/vessel-efficiency-ml"
+license: MIT
+keywords:
+  - machine learning
+  - scikit-learn
+  - EU MRV
+  - ship efficiency
+  - CO2
+  - maritime decarbonisation

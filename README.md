@@ -1,64 +1,83 @@
 # vessel-efficiency-ml
 
-> Supervised machine-learning pipeline that predicts a ship's operational CO2 efficiency grade (A-E) from its structural and technical attributes, using EU MRV emissions data.
+**Leakage-free machine-learning pipeline that predicts a ship's operational CO₂ efficiency grade (A to E) from its structural attributes, using EU MRV data**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20724337.svg)](https://doi.org/10.5281/zenodo.20724337)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org)
 [![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-orange.svg)](https://scikit-learn.org)
 
-## Objective
+<p align="center">
+  <img src="docs/gallery/fig01_confusion_matrix.png" width="520" alt="Confusion matrix of the gradient-boosting model on the held-out test set">
+</p>
 
-Can we predict a vessel's **operational efficiency grade (A-E)** from what we know about the ship, *without* using the CO2 figures that define the grade? This is a genuine, non-trivial classification problem and a useful screening tool for fleet decarbonisation.
+## What this is
 
-The CO2 fields that define the grade (`co2_per_distance_kg_nm`, `co2_total_t`) are **deliberately excluded** to avoid target leakage.
+Can a vessel's **operational efficiency grade (A to E)** be predicted from what is known about the ship, *without* using the CO₂ figures that define the grade? The CO₂ fields (`co2_per_distance_kg_nm`, `co2_total_t`) are deliberately excluded to avoid target leakage, which makes this a genuine classification problem and a useful screening tool for fleet decarbonisation.
 
-## Data
+The bundled `data/vessels_mrv.csv` holds 1,570 vessels with complete attributes; the pipeline scales to the full THETIS-MRV dataset without code changes.
 
-EU MRV (Monitoring, Reporting and Verification) vessel records. The bundled `data/vessels_mrv.csv` contains 1,570 vessels with complete attributes; the model scales to the full THETIS-MRV dataset (tens of thousands of ships) without code changes.
+## Results (1,570-vessel sample, 5 balanced classes)
 
-Required columns: `ship_type`, `dwt`, `dwt_size_class`, `efficiency_grade`, `flag_registry`, `technical_efficiency` (e.g. "EEXI (3.24 gCO2/t·nm)"), plus the excluded CO2 fields.
-
-To use a larger dataset, simply replace `data/vessels_mrv.csv` (same columns) and re-run.
-
-## Method
-
-- Feature engineering: parse the technical-efficiency index (EEXI/EIV value + type), group rare flags, drop identifiers and leakage.
-- Pipeline: median/mode imputation, scaling, one-hot encoding (`handle_unknown='ignore'`).
-- Models compared: baseline, logistic regression, random forest, gradient boosting.
-- Evaluation: stratified 5-fold cross-validation, held-out test report, confusion matrix, permutation importance, and a learning curve.
-
-## Results (bundled 1,570-vessel sample)
-
-| Model | CV accuracy |
+| Model | 5-fold CV accuracy |
 |---|---|
-| Baseline (most frequent) | 0.21 |
+| Baseline (most frequent class) | 0.21 |
 | Logistic regression | 0.40 |
 | Random forest | 0.42 |
 | Gradient boosting | **0.42** |
 
-The best model roughly **doubles the baseline** on 5 balanced classes. The confusion matrix shows it captures the A→E ordering (extremes predicted best). DWT is the most predictive feature, followed by the technical-efficiency index. Predicting the grade without the operational CO2 is intentionally hard, so this is an honest, leakage-free result.
+The best model roughly doubles the baseline. The confusion matrix shows it captures the A-to-E ordering (the extremes are predicted best, the middle grade C is hardest). Deadweight is by far the most predictive feature, followed by the technical-efficiency index (EEXI/EIV). Predicting the grade without the operational CO₂ is intentionally hard, so this is an honest, leakage-free result.
 
-## Run it
+## Gallery
+
+| Model comparison | Permutation importance |
+|---|---|
+| <img src="docs/gallery/fig02_model_comparison.png" width="420"> | <img src="docs/gallery/fig03_feature_importance.png" width="420"> |
+| **Why DWT dominates: grade A vs E across ship size** | |
+| <img src="docs/gallery/fig04_dwt_vs_intensity.png" width="420"> | |
+
+## Method
+
+- Feature engineering: parse the technical-efficiency index (EEXI/EIV value and type), group rare flags, drop identifiers and leakage columns.
+- Pipeline: median/mode imputation, scaling, one-hot encoding (`handle_unknown='ignore'`).
+- Models compared: baseline, logistic regression, random forest, gradient boosting.
+- Evaluation: stratified 5-fold cross-validation, held-out test report, confusion matrix, permutation importance and a learning curve.
+
+## Reproducing
 
 ```bash
 pip install -r requirements.txt
-python src/train.py                 # full pipeline + metrics
-pytest                              # tests
-jupyter notebook notebooks/vessel_efficiency_ml.ipynb
+python src/train.py                                   # full pipeline, metrics and importance
+pytest                                                # unit tests for the feature engineering
+jupyter notebook notebooks/vessel_efficiency_ml.ipynb # narrative analysis and learning curve
 ```
 
-## Repository structure
+To use a larger dataset, replace `data/vessels_mrv.csv` (same columns: `ship_type`, `dwt`, `dwt_size_class`, `efficiency_grade`, `flag_registry`, `technical_efficiency`, plus the excluded CO₂ fields) and re-run.
 
-```
-vessel-efficiency-ml/
-├── src/
-│   ├── features.py     # feature engineering (leakage-free)
-│   └── train.py        # pipeline, CV, evaluation, importance
-├── notebooks/          # narrative analysis + learning curve
-├── data/               # EU MRV sample (swap for the full dataset)
-└── tests/              # unit tests
-```
+## Repository map
 
-## License
+| Path | Content |
+|---|---|
+| `src/features.py` | Feature engineering (leakage-free) |
+| `src/train.py` | Pipeline, cross-validation, evaluation, importance |
+| `notebooks/` | Narrative analysis and learning curve |
+| `data/` | EU MRV sample (swap for the full dataset) |
+| `tests/` | Unit tests |
+| `docs/gallery/` | Figures used in this README |
 
-Code: MIT · Data: EU MRV public data under its own terms.
+## Related projects
+
+- [shipping-methane-monitor](https://github.com/darlianecunha/shipping-methane-monitor) and [shipping-carbon-costs](https://github.com/darlianecunha/shipping-carbon-costs): other analyses of the EU MRV public files
+- [Brazil_Vessel_Call_Intelligence](https://github.com/darlianecunha/Brazil_Vessel_Call_Intelligence): IMO-based fleet and port-call analytics for Brazil
+
+## How to cite
+
+Metadata in [`CITATION.cff`](CITATION.cff).
+
+> Cunha, D. R. (2026). *vessel-efficiency-ml: predicting ships' CO₂ efficiency grades from EU MRV data* (Version 1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20724337
+
+## Author and licence
+
+**Darliane Ribeiro Cunha, PhD**. [ribeirocunha.com](https://ribeirocunha.com) · [ORCID 0000-0003-2548-1237](https://orcid.org/0000-0003-2548-1237)
+
+Code: [MIT](LICENSE). Data: EU MRV public data under its own terms.
