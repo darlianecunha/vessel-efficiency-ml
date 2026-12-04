@@ -2,7 +2,7 @@
 
 **Leakage-free machine-learning pipeline that predicts a ship's operational CO₂ efficiency grade (A to E) from its structural attributes, using EU MRV data**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20724337.svg)](https://doi.org/10.5281/zenodo.20724337)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20724336.svg)](https://doi.org/10.5281/zenodo.20724336)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org)
 [![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-orange.svg)](https://scikit-learn.org)
@@ -74,7 +74,7 @@ To use a larger dataset, replace `data/vessels_mrv.csv` (same columns: `ship_typ
 
 Metadata in [`CITATION.cff`](CITATION.cff).
 
-> Cunha, D. R. (2026). *vessel-efficiency-ml: predicting ships' CO₂ efficiency grades from EU MRV data* (Version 1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20724337
+> Cunha, D. R. (2026). *vessel-efficiency-ml: predicting ships' CO₂ efficiency grades from EU MRV data* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20724336
 
 ## Author and licence
 

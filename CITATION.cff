@@ -9,7 +9,7 @@ authors:
     affiliation: "Federal University of Maranhão (UFMA)"
 version: "1.0.0"
 date-released: "2026-06-16"
-doi: "10.5281/zenodo.20724337"
+doi: "10.5281/zenodo.20724336"
 repository-code: "https://github.com/darlianecunha/vessel-efficiency-ml"
 license: MIT
 keywords:
